@@ -7,763 +7,174 @@
 <meta name="theme-color" content="#05040D">
 <title>Daily Stake - Multi Center</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-
 <style>
-:root{
- --bg:#05040d;--panel:#100d1d;--panel2:#191329;
- --purple:#9b45ff;--pink:#ff3dba;--green:#00e6a0;
- --text:#fff;--muted:#a99bbd;
-}
+:root{--bg:#05040d;--panel:#100d1d;--panel2:#191329;--purple:#9b45ff;--pink:#ff3dba;--green:#00e6a0;--text:#fff;--muted:#a99bbd}
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;color:var(--text);font-family:Arial,sans-serif;
- background:
- radial-gradient(ellipse at 10% 0%,#321052 0,transparent 34%),
- radial-gradient(ellipse at 100% 30%,#211047 0,transparent 35%),
- radial-gradient(ellipse at 50% 100%,#092a2b 0,transparent 42%),
- linear-gradient(145deg,#05040d,#0b0816 55%,#05040d);
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-header{
- position:sticky;top:0;z-index:20;padding:14px 16px;
- background:#090713ed;backdrop-filter:blur(18px);
- border-bottom:1px solid #a34aff40;
-}
-.brand{font-size:19px;font-weight:900;letter-spacing:1px}
-.brand span{color:#c77aff}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Arial,sans-serif;background:radial-gradient(ellipse at 10% 0%,#321052 0,transparent 34%),radial-gradient(ellipse at 100% 30%,#211047 0,transparent 35%),radial-gradient(ellipse at 50% 100%,#092a2b 0,transparent 42%),linear-gradient(145deg,#05040d,#0b0816 55%,#05040d)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{position:sticky;top:0;z-index:20;padding:14px 16px;background:#090713ed;backdrop-filter:blur(18px);border-bottom:1px solid #a34aff40}
+.brand{font-size:19px;font-weight:900;letter-spacing:1px}.brand span{color:#c77aff}
 .subbrand{font-size:9px;letter-spacing:2px;color:#a99bbd;margin-top:4px}
 .wrap{max-width:1000px;margin:auto;padding:13px}
-.panel{
- background:linear-gradient(145deg,#1b1429f2,#0e0a18f5);
- border:1px solid #8e4acb45;border-radius:17px;
- padding:15px;margin-bottom:13px;
- box-shadow:0 12px 35px #0007;
-}
-h2{font-size:18px;margin:0 0 14px}
-h3{font-size:13px;color:#e0c2ff;margin:0 0 12px}
-.muted{color:var(--muted);font-size:12px}
-label.muted{display:block;margin-top:7px}
-input,select,textarea{
- width:100%;padding:13px;border-radius:10px;
- background:#0b0813;color:white;border:1px solid #59416f;
- margin:6px 0 12px;outline:none;
-}
-input:focus,select:focus,textarea:focus{
- border-color:#c77aff;box-shadow:0 0 0 2px #a52cff25;
-}
-.btn{
- border:0;border-radius:11px;padding:13px 15px;color:white;
- font-weight:bold;background:linear-gradient(110deg,#6520c9,#b52bff);
- box-shadow:0 5px 18px #9b26e533;width:100%;margin:5px 0;
-}
-.btn.green{background:linear-gradient(110deg,#007e62,#00d9a0);color:#001b13}
-.btn.red{background:linear-gradient(110deg,#94133f,#f33b71)}
-.btn.gray{background:linear-gradient(110deg,#30243d,#49355c)}
+.panel{background:linear-gradient(145deg,#1b1429f2,#0e0a18f5);border:1px solid #8e4acb45;border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 12px 35px #0007}
+h2{font-size:18px;margin:0 0 14px}h3{font-size:13px;color:#e0c2ff;margin:0 0 12px}
+.muted{color:var(--muted);font-size:12px}label.muted{display:block;margin-top:7px}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;background:#0b0813;color:white;border:1px solid #59416f;margin:6px 0 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#c77aff;box-shadow:0 0 0 2px #a52cff25}
+.btn{border:0;border-radius:11px;padding:13px 15px;color:white;font-weight:bold;background:linear-gradient(110deg,#6520c9,#b52bff);box-shadow:0 5px 18px #9b26e533;width:100%;margin:5px 0}
+.btn.green{background:linear-gradient(110deg,#007e62,#00d9a0);color:#001b13}.btn.red{background:linear-gradient(110deg,#94133f,#f33b71)}.btn.gray{background:linear-gradient(110deg,#30243d,#49355c)}
 .btn.small{width:auto;padding:9px 12px;font-size:11px}
-.login{max-width:420px;margin:9vh auto;padding:22px}
-.login-logo{text-align:center;font-size:29px;font-weight:900;margin:10px}
-.login-logo span{color:#c77aff}
+.login{max-width:420px;margin:9vh auto;padding:22px}.login-logo{text-align:center;font-size:29px;font-weight:900;margin:10px}.login-logo span{color:#c77aff}
 .login-desc{text-align:center;color:#a99bbd;font-size:11px;letter-spacing:2px;margin-bottom:24px}
-.clock{font-size:27px;font-weight:900;color:#e6c7ff;letter-spacing:2px}
-.date{font-size:12px;color:#c3afd8;margin-top:5px}
+.clock{font-size:27px;font-weight:900;color:#e6c7ff;letter-spacing:2px}.date{font-size:12px;color:#c3afd8;margin-top:5px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
 .nav{display:flex;gap:7px;overflow-x:auto;padding:8px 0 14px;scrollbar-width:thin}
-.nav button{
- flex:0 0 auto;border:1px solid #7541a355;border-radius:10px;
- padding:11px 13px;background:#1b1428;color:#d4c2e1;
- font-size:11px;font-weight:bold;white-space:nowrap;
-}
+.nav button{flex:0 0 auto;border:1px solid #7541a355;border-radius:10px;padding:11px 13px;background:#1b1428;color:#d4c2e1;font-size:11px;font-weight:bold;white-space:nowrap}
 .nav button.active{background:linear-gradient(110deg,#6720c9,#ce37ff);color:white;border-color:#d58aff}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .stat{padding:15px;border-radius:14px;background:linear-gradient(140deg,#2b1741,#171020);border:1px solid #a34cff44}
-.stat small{font-size:10px;color:#c4b0d5}
-.stat b{display:block;font-size:20px;margin-top:8px;overflow-wrap:anywhere}
+.stat small{font-size:10px;color:#c4b0d5}.stat b{display:block;font-size:20px;margin-top:8px;overflow-wrap:anywhere}
 .notice{padding:13px;border-radius:11px;background:#291c39;color:#e3c9ff;font-size:12px;margin:10px 0}
-.notice.error{background:#481626;color:#ffb3c4}
-.notice.success{background:#073d30;color:#8dffdc}
+.notice.error{background:#481626;color:#ffb3c4}.notice.success{background:#073d30;color:#8dffdc}
 .section-title{font-size:11px;letter-spacing:1px;color:#c68aff;margin:15px 0 9px}
-.item{padding:13px;background:#171126;border-radius:12px;margin:8px 0;border:1px solid #ffffff15}
-.item .muted{margin-top:5px}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
-.actions button{flex:1}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:500px;font-size:12px}
-th,td{padding:11px 9px;border-bottom:1px solid #ffffff16;text-align:left}
-th{color:#e2baff;background:#21172e}
+.item{padding:13px;background:#171126;border-radius:12px;margin:8px 0;border:1px solid #ffffff15}.item .muted{margin-top:5px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.actions button{flex:1}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:500px;font-size:12px}
+th,td{padding:11px 9px;border-bottom:1px solid #ffffff16;text-align:left}th{color:#e2baff;background:#21172e}
 .tag{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:bold}
-.approved{background:#064b38;color:#6dffce}
-.pending{background:#51370b;color:#ffd77a}
-.blocked{background:#54152a;color:#ff8ca8}
-.category-grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;
- margin:12px 0;
-}
-.category-card{
- min-width:0;min-height:112px;padding:13px 11px;
- border-radius:15px;border:1px solid;
- display:flex;flex-direction:column;justify-content:space-between;
- box-shadow:inset 0 1px 0 #ffffff15,0 9px 20px #0005;
-}
-.category-card .cat-name{font-size:12px;font-weight:900;letter-spacing:.4px}
-.category-card .cat-icon{font-size:20px;margin-bottom:8px}
-.category-card input{
- margin:12px 0 0;padding:11px 8px;text-align:center;
- font-size:17px;font-weight:bold;background:#05040d99;
- border:1px solid currentColor;color:white;border-radius:9px;
- width:100%;
-}
-.category-card .amount{
- font-size:19px;font-weight:900;margin-top:13px;overflow-wrap:anywhere;
-}
+.approved{background:#064b38;color:#6dffce}.pending{background:#51370b;color:#ffd77a}.blocked{background:#54152a;color:#ff8ca8}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}
+.category-card{min-width:0;min-height:112px;padding:13px 11px;border-radius:15px;border:1px solid;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 1px 0 #ffffff15,0 9px 20px #0005}
+.category-card .cat-name{font-size:12px;font-weight:900;letter-spacing:.4px}.category-card .cat-icon{font-size:20px;margin-bottom:8px}
+.category-card input{margin:12px 0 0;padding:11px 8px;text-align:center;font-size:17px;font-weight:bold;background:#05040d99;border:1px solid currentColor;color:white;border-radius:9px;width:100%}
+.category-card .amount{font-size:19px;font-weight:900;margin-top:13px;overflow-wrap:anywhere}
 .cat-australian{color:#f5c76b;border-color:#9c692c;background:linear-gradient(145deg,#493015,#1c120b 80%)}
 .cat-england{color:#85baff;border-color:#376cba;background:linear-gradient(145deg,#172e58,#0b1328 85%)}
 .cat-trackside{color:#ff8bd5;border-color:#a63880;background:linear-gradient(145deg,#4c1742,#200d25 85%)}
 .cat-due{color:#65f2d9;border-color:#208f85;background:linear-gradient(145deg,#10443e,#0a201f 85%)}
 .cat-total{color:#f2d28b;border-color:#9e73db;background:linear-gradient(145deg,#38205b,#171027 85%)}
 .cat-total .amount{font-size:23px;color:#ffe2a0}
-.report-head{
- padding:15px;border-radius:14px;background:linear-gradient(120deg,#25133f,#101021);
- border:1px solid #8b4ad655;margin-bottom:12px;
-}
-.report-capture{
- padding:14px;border-radius:16px;background:linear-gradient(145deg,#090711,#151027);
- border:1px solid #9c6bd866;
-}
-.report-capture .report-head{text-align:center}
-.report-capture .report-head h2{margin:0;color:#f1d5ff}
+.cat-total-input{color:#f2d28b;border-color:#9e73db;background:linear-gradient(145deg,#38205b,#171027 85%)}
+.cat-total-input .amount{font-size:19px;color:#ffe2a0}
+.report-head{padding:15px;border-radius:14px;background:linear-gradient(120deg,#25133f,#101021);border:1px solid #8b4ad655;margin-bottom:12px}
+.report-capture{padding:14px;border-radius:16px;background:linear-gradient(145deg,#090711,#151027);border:1px solid #9c6bd866}
+.report-capture .report-head{text-align:center}.report-capture .report-head h2{margin:0;color:#f1d5ff}
 .report-capture .report-head div{font-size:10px;color:#bca4d7;margin-top:5px}
 .screenshot-btn{background:linear-gradient(110deg,#5420b6,#b12cff);border:1px solid #d49aff;color:white}
-
-/* PREMIUM ACCESS LOCK ANIMATION */
-@keyframes lockPulse{
- 0%,100%{
-  transform:scale(1);
-  box-shadow:0 0 20px #a34aff55;
- }
- 50%{
-  transform:scale(1.04);
-  box-shadow:0 0 40px #c05affaa;
- }
-}
-
 footer{text-align:center;color:#756780;font-size:10px;padding:22px}
-
-@media(min-width:650px){
- .wrap{padding:18px}
- .login{margin-top:12vh}
- .category-grid{gap:14px}
- .category-card{min-height:130px;padding:16px}
- .category-card .cat-name{font-size:14px}
- .category-card input{font-size:19px}
-}
+@media(min-width:650px){.wrap{padding:18px}.login{margin-top:12vh}.category-grid{gap:14px}.category-card{min-height:130px;padding:16px}.category-card .cat-name{font-size:14px}.category-card input{font-size:19px}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="brand">DAILY STAKE <span>MULTI CENTER</span></div>
- <div class="subbrand">MULTI CENTER MANAGEMENT SYSTEM</div>
-</header>
+<header><div class="brand">DAILY STAKE <span>MULTI CENTER</span></div><div class="subbrand">MULTI CENTER MANAGEMENT SYSTEM</div></header>
 
 <div id="loginScreen" class="wrap">
  <div class="panel login">
-  <div class="login-logo">DAILY <span>STAKE</span></div>
-  <div class="login-desc">COLOMBO NORTH OUTER</div>
-  <label class="muted">Center Name / Admin</label>
-  <input id="username" placeholder="Enter center name or admin" autocomplete="username">
-  <div id="passwordArea" class="hidden">
-   <label class="muted">Admin Password</label>
-   <input id="password" type="password" placeholder="Enter admin password">
-  </div>
-  <button class="btn" onclick="login()">LOGIN</button>
-  <button id="changeCenterBtn" class="btn gray hidden" onclick="changeCenter()">CHANGE CENTER</button>
+  <div class="login-logo">DAILY <span>STAKE</span></div><div class="login-desc">COLOMBO NORTH OUTER</div>
+  <label class="muted">Center Name / Admin</label><input id="username" placeholder="Enter center name or admin" autocomplete="username">
+  <div id="passwordArea" class="hidden"><label class="muted">Admin Password</label><input id="password" type="password" placeholder="Enter admin password"></div>
+  <button class="btn" onclick="login()">LOGIN</button><button id="changeCenterBtn" class="btn gray hidden" onclick="changeCenter()">CHANGE CENTER</button>
   <div id="loginMessage"></div>
  </div>
 </div>
 
-<div id="appScreen" class="hidden">
- <div class="wrap">
-  <div class="panel">
-   <div class="row">
-    <div>
-     <div id="welcome" style="font-weight:bold;font-size:17px">Welcome</div>
-     <div id="roleText" class="muted"></div>
-    </div>
-    <button class="btn red small" onclick="logout()">LOG OUT</button>
-   </div>
-   <div style="margin-top:15px">
-    <div id="clock" class="clock">00:00:00</div>
-    <div id="businessDate" class="date"></div>
-   </div>
-  </div>
-  <div id="navigation" class="nav"></div>
-  <div id="content"></div>
- </div>
-</div>
+<div id="appScreen" class="hidden"><div class="wrap">
+ <div class="panel"><div class="row"><div><div id="welcome" style="font-weight:bold;font-size:17px">Welcome</div><div id="roleText" class="muted"></div></div><button class="btn red small" onclick="logout()">LOG OUT</button></div>
+ <div style="margin-top:15px"><div id="clock" class="clock">00:00:00</div><div id="businessDate" class="date"></div></div></div>
+ <div id="navigation" class="nav"></div><div id="content"></div>
+</div></div>
 
-<div id="maintenanceScreen" class="hidden">
- <div class="panel login" style="text-align:center;margin-top:25vh">
-  <div style="font-size:48px">⚙️</div>
-  <h2>UNDER MAINTENANCE</h2>
-  <p class="muted">System is temporarily unavailable.</p>
- </div>
-</div>
-
+<div id="maintenanceScreen" class="hidden"><div class="panel login" style="text-align:center;margin-top:25vh"><div style="font-size:48px">⚙️</div><h2>UNDER MAINTENANCE</h2><p class="muted">System is temporarily unavailable.</p></div></div>
 <footer>DAILY STAKE MULTI CENTER</footer>
 
 <script>
 const API_URL="https://script.google.com/macros/s/AKfycbwVzKrmNhfTuAfynGQ-Ple1poFp5KH1EqXDwtxF-V9IWVZgPwh6S5JI5vRw5zzscag/exec";
-
-let TOKEN="",ROLE="",CENTER="",ADMIN_DATA=null,APPROVED_CENTERS=[];
-let CURRENT_PAGE="",CHAT_TIMER=null,REPORT_TIMER=null;
-let apiBusy=false;
-
-/* AUTO APPROVAL CHECK */
-let approvalTimer=null;
-let approvalChecking=false;
-
+let TOKEN="",ROLE="",CENTER="",ADMIN_DATA=null,APPROVED_CENTERS=[],CURRENT_PAGE="",CHAT_TIMER=null,REPORT_TIMER=null,apiBusy=false;
 const $=id=>document.getElementById(id);
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 
-function escapeHTML(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
-/* API CONNECTION */
-function api(action,data={}){
- return new Promise((resolve,reject)=>{
-  const callback="ds_cb_"+Date.now()+"_"+Math.floor(Math.random()*999999);
-  const params=new URLSearchParams();
+function api(action,data={}){return new Promise((resolve,reject)=>{
+ const callback="ds_cb_"+Date.now()+"_"+Math.floor(Math.random()*999999),params=new URLSearchParams();
+ Object.entries({...data,action,callback,_:Date.now()}).forEach(([key,value])=>params.append(key,String(value)));
+ const script=document.createElement("script");let finished=false;
+ function cleanup(){clearTimeout(timer);delete window[callback];script.remove();}
+ const timer=setTimeout(()=>{if(finished)return;finished=true;cleanup();reject(new Error("Server response timeout. Check Apps Script deployment access."));},30000);
+ window[callback]=(result)=>{if(finished)return;finished=true;cleanup();if(!result||typeof result!=="object"){reject(new Error("Invalid server response."));return;}resolve(result);};
+ script.async=true;script.onerror=()=>{if(finished)return;finished=true;cleanup();reject(new Error("Connection Error: Apps Script URL or deployment access is incorrect."));};
+ script.src=API_URL+"?"+params.toString();document.body.appendChild(script);
+});}
 
-  Object.entries({...data,action,callback,_:Date.now()})
-   .forEach(([key,value])=>params.append(key,String(value)));
-
-  const script=document.createElement("script");
-  let finished=false;
-
-  function cleanup(){
-   clearTimeout(timer);
-   delete window[callback];
-   script.remove();
-  }
-
-  const timer=setTimeout(()=>{
-   if(finished)return;
-   finished=true;
-   cleanup();
-   reject(new Error("Server response timeout. Check Apps Script deployment access."));
-  },30000);
-
-  window[callback]=(result)=>{
-   if(finished)return;
-   finished=true;
-   cleanup();
-
-   if(!result || typeof result!=="object"){
-    reject(new Error("Invalid server response."));
-    return;
-   }
-   resolve(result);
-  };
-
-  script.async=true;
-  script.onerror=()=>{
-   if(finished)return;
-   finished=true;
-   cleanup();
-   reject(new Error("Connection Error: Apps Script URL or deployment access is incorrect."));
-  };
-
-  script.src=API_URL+"?"+params.toString();
-  document.body.appendChild(script);
- });
-}
-
-function deviceId(){
- let id=localStorage.getItem("ds_device_id");
- if(!id){
-  id="DS-"+Math.random().toString(36).slice(2)+Date.now();
-  localStorage.setItem("ds_device_id",id);
- }
- return id;
-}
-function deviceName(){
- const ua=navigator.userAgent;
- return ua.includes("iPhone")?"iPhone":ua.includes("Android")?"Android Device":"Web Device";
-}
-function showLoginMessage(text,type=""){
- $("loginMessage").innerHTML=`<div class="notice ${type}">${escapeHTML(text)}</div>`;
-}
+function deviceId(){let id=localStorage.getItem("ds_device_id");if(!id){id="DS-"+Math.random().toString(36).slice(2)+Date.now();localStorage.setItem("ds_device_id",id);}return id;}
+function deviceName(){const ua=navigator.userAgent;return ua.includes("iPhone")?"iPhone":ua.includes("Android")?"Android Device":"Web Device";}
+function showLoginMessage(text,type=""){$("loginMessage").innerHTML=`<div class="notice ${type}">${escapeHTML(text)}</div>`;}
 function savedCenter(){return localStorage.getItem("ds_saved_center")||""}
+function initialiseLogin(){const saved=savedCenter();if(saved){$("username").value=saved;$("username").readOnly=true;$("changeCenterBtn").classList.remove("hidden");}}
+function changeCenter(){$("username").readOnly=false;$("username").value="";$("username").focus();$("changeCenterBtn").classList.add("hidden");localStorage.removeItem("ds_saved_center");showLoginMessage("Enter the new center name.");}
+$("username").addEventListener("input",()=>{$("passwordArea").classList.toggle("hidden",$("username").value.trim().toLowerCase()!=="admin");});
+$("username").addEventListener("keydown",e=>{if(e.key==="Enter")login()});$("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 
-function initialiseLogin(){
- const saved=savedCenter();
- if(saved){
-  $("username").value=saved;
-  $("username").readOnly=true;
-  $("changeCenterBtn").classList.remove("hidden");
- }
-}
-
-function changeCenter(){
- stopApprovalChecking();
- $("username").readOnly=false;
- $("username").value="";
- $("username").focus();
- $("changeCenterBtn").classList.add("hidden");
- localStorage.removeItem("ds_saved_center");
- showLoginMessage("Enter the new center name.");
-}
-
-$("username").addEventListener("input",()=>{
- $("passwordArea").classList.toggle("hidden",$("username").value.trim().toLowerCase()!=="admin");
-});
-$("username").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
-$("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
-
-/* LOGIN WITH PREMIUM PENDING APPROVAL SCREEN */
 async function login(){
  const username=$("username").value.trim(),password=$("password").value;
-
- if(!username){
-  showLoginMessage("Enter center name.","error");
-  return;
- }
-
- if(username.toLowerCase()==="admin"&&!password){
-  showLoginMessage("Enter admin password.","error");
-  return;
- }
-
+ if(!username){showLoginMessage("Enter center name.","error");return}if(username.toLowerCase()==="admin"&&!password){showLoginMessage("Enter admin password.","error");return}
  showLoginMessage("Checking login...");
-
  try{
-  const r=await api("login",{
-   username,password,deviceId:deviceId(),deviceName:deviceName()
-  });
-
-  if(!r.ok){
-
-   if(r.pending){
-    localStorage.setItem("ds_saved_center",username);
-    $("username").value=username;
-    $("username").readOnly=true;
-    $("changeCenterBtn").classList.remove("hidden");
-
-    $("loginMessage").innerHTML=`
-     <div style="
-      margin-top:20px;
-      padding:25px 18px;
-      min-height:430px;
-      border-radius:22px;
-      background:linear-gradient(145deg,#080611,#160b29,#090611);
-      border:1px solid #633b91;
-      box-shadow:0 0 35px #922cff35,inset 0 0 25px #7020a522;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      overflow:hidden;
-     ">
-
-      <div style="
-       font-size:13px;
-       font-weight:900;
-       letter-spacing:3px;
-       color:#d5a6ff;
-      ">DAILY STAKE</div>
-
-      <div style="
-       font-size:10px;
-       letter-spacing:4px;
-       color:#9d83b9;
-       margin-top:5px;
-      ">MULTI CENTER</div>
-
-      <div style="
-       width:175px;
-       height:175px;
-       margin:28px 0 20px;
-       border-radius:50%;
-       border:2px solid #a34aff;
-       background:radial-gradient(circle,#35145a,#170d29 70%);
-       box-shadow:0 0 25px #a34aff88,inset 0 0 25px #a34aff44;
-       display:flex;
-       align-items:center;
-       justify-content:center;
-       animation:lockPulse 2.5s infinite;
-      ">
-       <div style="
-        width:125px;
-        height:125px;
-        border-radius:50%;
-        border:2px solid #7041a8;
-        background:linear-gradient(145deg,#392052,#170d29);
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        font-size:72px;
-        box-shadow:inset 0 0 25px #a34aff55;
-       ">🔐</div>
-      </div>
-
-      <div style="
-       font-size:29px;
-       font-weight:1000;
-       letter-spacing:2px;
-       color:#e8c4ff;
-       text-shadow:0 0 15px #b44aff88;
-      ">ACCESS LOCKED</div>
-
-      <div style="
-       font-size:13px;
-       font-weight:900;
-       color:#ffffff;
-       margin-top:10px;
-       letter-spacing:1px;
-      ">ADMIN 2 APPROVAL REQUIRED</div>
-
-      <div style="
-       font-size:12px;
-       color:#bca8d0;
-       margin-top:10px;
-      ">Your center is waiting for authorization.</div>
-
-      <div style="
-       width:100%;
-       box-sizing:border-box;
-       margin-top:25px;
-       padding:17px;
-       border-radius:17px;
-       background:linear-gradient(145deg,#21152f,#130d1d);
-       border:1px solid #593477;
-       text-align:left;
-      ">
-       <div style="
-        font-size:10px;
-        font-weight:900;
-        color:#a995c4;
-        letter-spacing:2px;
-       ">CENTER NAME</div>
-
-       <div style="
-        font-size:17px;
-        font-weight:900;
-        color:#ffffff;
-        margin-top:7px;
-       ">${escapeHTML(username)}</div>
-
-       <div style="height:1px;background:#49305f;margin:14px 0"></div>
-
-       <div style="
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
-        gap:5px;
-       ">
-        <span style="font-size:12px;color:#d8c8e8;font-weight:bold">
-         CENTER STATUS
-        </span>
-
-        <span style="
-         background:#50330b;
-         color:#ffda83;
-         padding:7px 11px;
-         border-radius:20px;
-         font-size:10px;
-         font-weight:900;
-        ">⏳ PENDING APPROVAL</span>
-       </div>
-      </div>
-
-      <div style="
-       margin-top:20px;
-       font-size:12px;
-       color:#c9b6dc;
-       font-weight:700;
-      ">🔒 WAITING FOR ADMIN 2</div>
-
-      <div id="approvalCheckText" style="
-       font-size:10px;
-       color:#8d7a9f;
-       margin-top:8px;
-      ">Checking approval automatically...</div>
-
-     </div>`;
-
-    startApprovalChecking(username);
-    return;
-   }
-
-   if(r.maintenance){
-    showMaintenance();
-    return;
-   }
-
-   showLoginMessage(r.error||"Login failed.","error");
-   return;
-  }
-
-  stopApprovalChecking();
-
+  const r=await api("login",{username,password,deviceId:deviceId(),deviceName:deviceName()});
+  if(!r.ok){if(r.pending){localStorage.setItem("ds_saved_center",username);$("username").value=username;$("username").readOnly=true;$("changeCenterBtn").classList.remove("hidden");}if(r.maintenance){showMaintenance();return;}showLoginMessage(r.error||"Login failed.","error");return;}
   TOKEN=r.token;ROLE=r.role;CENTER=r.center||"";
-
-  if(ROLE==="CENTER"){
-   localStorage.setItem("ds_saved_center",CENTER);
-   $("username").value=CENTER;
-   $("username").readOnly=true;
-   $("changeCenterBtn").classList.remove("hidden");
-  }
-
-  localStorage.setItem("ds_token",TOKEN);
-  localStorage.setItem("ds_role",ROLE);
-  localStorage.setItem("ds_center",CENTER);
-
-  await startApp();
-
- }catch(e){
-  showLoginMessage(e.message,"error");
- }
+  if(ROLE==="CENTER"){localStorage.setItem("ds_saved_center",CENTER);$("username").value=CENTER;$("username").readOnly=true;$("changeCenterBtn").classList.remove("hidden");}
+  localStorage.setItem("ds_token",TOKEN);localStorage.setItem("ds_role",ROLE);localStorage.setItem("ds_center",CENTER);await startApp();
+ }catch(e){showLoginMessage(e.message,"error")}
 }
-
-/* AUTOMATIC APPROVAL CHECK EVERY 5 SECONDS */
-function stopApprovalChecking(){
- if(approvalTimer){
-  clearInterval(approvalTimer);
-  approvalTimer=null;
- }
- approvalChecking=false;
-}
-
-function startApprovalChecking(username){
- stopApprovalChecking();
-
- approvalTimer=setInterval(async()=>{
-  if(approvalChecking)return;
-
-  approvalChecking=true;
-
-  try{
-   const r=await api("login",{
-    username:username,
-    password:"",
-    deviceId:deviceId(),
-    deviceName:deviceName()
-   });
-
-   if(r.maintenance){
-    stopApprovalChecking();
-    showMaintenance();
-    return;
-   }
-
-   if(r.ok && r.token){
-    stopApprovalChecking();
-
-    TOKEN=r.token;
-    ROLE=r.role;
-    CENTER=r.center||username;
-
-    localStorage.setItem("ds_token",TOKEN);
-    localStorage.setItem("ds_role",ROLE);
-    localStorage.setItem("ds_center",CENTER);
-    localStorage.setItem("ds_saved_center",CENTER);
-
-    $("username").value=CENTER;
-    $("username").readOnly=true;
-    $("changeCenterBtn").classList.remove("hidden");
-
-    await startApp();
-    return;
-   }
-
-   const status=$("approvalCheckText");
-   if(status){
-    status.textContent="Still waiting for Admin 2 approval...";
-   }
-
-  }catch(e){
-   const status=$("approvalCheckText");
-   if(status){
-    status.textContent="Connection checking... Retrying automatically.";
-   }
-  }finally{
-   approvalChecking=false;
-  }
-
- },5000);
-}
-
-async function restoreSession(){
- const token=localStorage.getItem("ds_token");
- if(!token)return;
-
- TOKEN=token;
- try{
-  const r=await api("session",{token:TOKEN});
-  if(r.maintenance){showMaintenance();return}
-  if(!r.ok){clearSession();return}
-  ROLE=r.role;CENTER=r.center||"";
-  await startApp();
- }catch(e){clearSession()}
-}
-
-function clearSession(){
- stopApprovalChecking();
- TOKEN="";ROLE="";CENTER="";
- localStorage.removeItem("ds_token");
- localStorage.removeItem("ds_role");
- localStorage.removeItem("ds_center");
- $("appScreen").classList.add("hidden");
- $("loginScreen").classList.remove("hidden");
-}
-
-async function logout(){
- stopApprovalChecking();
- try{await api("logout",{token:TOKEN})}catch(e){}
- clearSession();
- initialiseLogin();
-}
-
-function showMaintenance(){
- stopApprovalChecking();
- $("loginScreen").classList.add("hidden");
- $("appScreen").classList.add("hidden");
- $("maintenanceScreen").classList.remove("hidden");
-}
+async function restoreSession(){const token=localStorage.getItem("ds_token");if(!token)return;TOKEN=token;try{const r=await api("session",{token:TOKEN});if(r.maintenance){showMaintenance();return;}if(!r.ok){clearSession();return;}ROLE=r.role;CENTER=r.center||"";await startApp();}catch(e){clearSession();}}
+function clearSession(){TOKEN="";ROLE="";CENTER="";localStorage.removeItem("ds_token");localStorage.removeItem("ds_role");localStorage.removeItem("ds_center");$("appScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden");}
+async function logout(){try{await api("logout",{token:TOKEN})}catch(e){}clearSession();initialiseLogin();}
+function showMaintenance(){$("loginScreen").classList.add("hidden");$("appScreen").classList.add("hidden");$("maintenanceScreen").classList.remove("hidden");}
 
 function businessDateLocal(){
- const parts=new Intl.DateTimeFormat("en-CA",{
-  timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit",
-  hour:"2-digit",hourCycle:"h23"
- }).formatToParts(new Date());
-
- const o={};
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),o={};
  parts.forEach(p=>o[p.type]=p.value);
-
- let d=new Date(Date.UTC(Number(o.year),Number(o.month)-1,Number(o.day)));
- if(Number(o.hour)<4)d.setUTCDate(d.getUTCDate()-1);
- return d.toISOString().slice(0,10);
+ let d=new Date(Date.UTC(Number(o.year),Number(o.month)-1,Number(o.day)));if(Number(o.hour)<4)d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10);
 }
 function todayISO(){return businessDateLocal()}
-
-function updateClock(){
- const now=new Date();
- $("clock").textContent=new Intl.DateTimeFormat("en-GB",{
-  timeZone:"Asia/Colombo",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
- }).format(now);
- $("businessDate").textContent="BUSINESS DATE: "+todayISO();
-}
-setInterval(updateClock,1000);
-updateClock();
+function updateClock(){const now=new Date();$("clock").textContent=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Colombo",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(now);$("businessDate").textContent="BUSINESS DATE: "+todayISO();}
+setInterval(updateClock,1000);updateClock();
 
 async function startApp(){
- $("loginScreen").classList.add("hidden");
- $("maintenanceScreen").classList.add("hidden");
- $("appScreen").classList.remove("hidden");
-
- $("welcome").textContent=ROLE==="ADMIN1"?"MR. HARSHANA":
-  ROLE==="ADMIN2"?"MR. PASINDU":CENTER;
-
- $("roleText").textContent=ROLE==="ADMIN1"?"ADMIN 1 • REPORT ACCESS":
-  ROLE==="ADMIN2"?"ADMIN 2 • SYSTEM CONTROL":"APPROVED CENTER ACCOUNT";
-
- buildNavigation();
-
- if(ROLE==="ADMIN2")openPage("dashboard");
- else if(ROLE==="ADMIN1")openPage("reports");
- else openPage("dashboard");
+ $("loginScreen").classList.add("hidden");$("maintenanceScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");
+ $("welcome").textContent=ROLE==="ADMIN1"?"MR. HARSHANA":ROLE==="ADMIN2"?"MR. PASINDU":CENTER;
+ $("roleText").textContent=ROLE==="ADMIN1"?"ADMIN 1 • REPORT ACCESS":ROLE==="ADMIN2"?"ADMIN 2 • SYSTEM CONTROL":"APPROVED CENTER ACCOUNT";
+ buildNavigation();if(ROLE==="ADMIN2")openPage("dashboard");else if(ROLE==="ADMIN1")openPage("reports");else openPage("dashboard");
 }
-
 function buildNavigation(){
  let tabs=[];
-
- if(ROLE==="ADMIN1"){
-  tabs=[["reports","📊 REPORTS"],["messages","💬 PRIVATE MESSAGES"]];
- }else if(ROLE==="ADMIN2"){
-  tabs=[
-   ["dashboard","🏠 DASHBOARD"],["system","⚙️ SYSTEM ACCESS"],
-   ["centers","🏢 CENTER MANAGEMENT"],["devices","📱 DEVICES"],
-   ["manual","✍️ MANUAL ENTRY"],["requests","📩 OTHER REQUESTS"],
-   ["messages","💬 PRIVATE MESSAGES"]
-  ];
- }else{
-  tabs=[
-   ["dashboard","🏠 DASHBOARD"],["newstake","➕ NEW STAKE"],
-   ["records","📋 RECORDS"],["messages","💬 MESSAGES"]
-  ];
- }
-
- $("navigation").innerHTML=tabs.map(t=>
-  `<button id="nav_${t[0]}" onclick="openPage('${t[0]}')">${t[1]}</button>`
- ).join("");
+ if(ROLE==="ADMIN1")tabs=[["reports","📊 REPORTS"],["messages","💬 PRIVATE MESSAGES"]];
+ else if(ROLE==="ADMIN2")tabs=[["dashboard","🏠 DASHBOARD"],["system","⚙️ SYSTEM ACCESS"],["centers","🏢 CENTER MANAGEMENT"],["devices","📱 DEVICES"],["manual","✍️ MANUAL ENTRY"],["requests","📩 OTHER REQUESTS"],["messages","💬 PRIVATE MESSAGES"]];
+ else tabs=[["dashboard","🏠 DASHBOARD"],["newstake","➕ NEW STAKE"],["records","📋 RECORDS"],["messages","💬 MESSAGES"]];
+ $("navigation").innerHTML=tabs.map(t=>`<button id="nav_${t[0]}" onclick="openPage('${t[0]}')">${t[1]}</button>`).join("");
 }
-
 async function openPage(page){
- CURRENT_PAGE=page;
-
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- const active=$("nav_"+page);
- if(active)active.classList.add("active");
-
- if(CHAT_TIMER){clearInterval(CHAT_TIMER);CHAT_TIMER=null}
- if(REPORT_TIMER){clearInterval(REPORT_TIMER);REPORT_TIMER=null}
-
+ CURRENT_PAGE=page;document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));const active=$("nav_"+page);if(active)active.classList.add("active");
+ if(CHAT_TIMER){clearInterval(CHAT_TIMER);CHAT_TIMER=null}if(REPORT_TIMER){clearInterval(REPORT_TIMER);REPORT_TIMER=null}
  if(ROLE==="ADMIN2"&&["reports","newstake","records"].includes(page))return;
  if(ROLE==="ADMIN1"&&!["reports","messages"].includes(page))return;
  if(ROLE==="CENTER"&&!["dashboard","newstake","records","messages"].includes(page))return;
-
  $("content").innerHTML='<div class="panel muted">Loading...</div>';
-
  try{
-  if(page==="dashboard")await dashboardPage();
-  else if(page==="system")await systemPage();
-  else if(page==="centers")await centersPage();
-  else if(page==="devices")await devicesPage();
-  else if(page==="manual")await manualPage();
-  else if(page==="requests")await requestsPage();
-  else if(page==="reports")await reportsPage();
-  else if(page==="newstake")await newStakePage();
-  else if(page==="records")await recordsPage();
-  else if(page==="messages")await messagesPage();
- }catch(e){
-  $("content").innerHTML=`<div class="notice error">${escapeHTML(e.message)}</div>`;
- }
+  if(page==="dashboard")await dashboardPage();else if(page==="system")await systemPage();else if(page==="centers")await centersPage();else if(page==="devices")await devicesPage();else if(page==="manual")await manualPage();else if(page==="requests")await requestsPage();else if(page==="reports")await reportsPage();else if(page==="newstake")await newStakePage();else if(page==="records")await recordsPage();else if(page==="messages")await messagesPage();
+ }catch(e){$("content").innerHTML=`<div class="notice error">${escapeHTML(e.message)}</div>`;}
 }
-
-async function loadAdminData(){
- const r=await api("adminData",{token:TOKEN});
- if(!r.ok)throw new Error(r.error||"Cannot load admin data");
- ADMIN_DATA=r;
-}
-async function loadApprovedCenters(){
- const r=await api("reportCenters",{token:TOKEN});
- if(!r.ok)throw new Error(r.error||"Cannot load centers");
- APPROVED_CENTERS=r.centers||[];
-}
+async function loadAdminData(){const r=await api("adminData",{token:TOKEN});if(!r.ok)throw new Error(r.error||"Cannot load admin data");ADMIN_DATA=r;}
+async function loadApprovedCenters(){const r=await api("reportCenters",{token:TOKEN});if(!r.ok)throw new Error(r.error||"Cannot load centers");APPROVED_CENTERS=r.centers||[];}
 function centerNames(){return (ADMIN_DATA?.centers||[]).filter(c=>c.status==="APPROVED").map(c=>c.name).filter(Boolean)}
 function approvedNames(){return APPROVED_CENTERS.filter(Boolean)}
-function statusTag(status){
- const s=String(status||"PENDING").toUpperCase();
- return `<span class="tag ${s==="APPROVED"?"approved":s==="BLOCKED"?"blocked":"pending"}">${escapeHTML(s)}</span>`;
-}
+function statusTag(status){const s=String(status||"PENDING").toUpperCase();return `<span class="tag ${s==="APPROVED"?"approved":s==="BLOCKED"?"blocked":"pending"}">${escapeHTML(s)}</span>`;}
 
-/* CATEGORY CARDS */
+/* CATEGORY CARDS + AUTOMATIC TOTAL */
 function categoryCard(name,icon,css,value,id){
- const amount=id
-  ?`<input id="${id}" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal">`
-  :`<div class="amount">${money(value)}</div>`;
-
- return `<div class="category-card ${css}">
-  <div><div class="cat-icon">${icon}</div><div class="cat-name">${name}</div></div>
-  ${amount}
- </div>`;
+ const amount=id?`<input id="${id}" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal">`:`<div class="amount">${money(value)}</div>`;
+ return `<div class="category-card ${css}"><div><div class="cat-icon">${icon}</div><div class="cat-name">${name}</div></div>${amount}</div>`;
 }
 function stakeInputCards(prefix=""){
  return `<div class="category-grid">
@@ -771,577 +182,184 @@ function stakeInputCards(prefix=""){
   ${categoryCard("ENGLAND","🇬🇧","cat-england",0,prefix+"england")}
   ${categoryCard("TRACKSIDE","🏇","cat-trackside",0,prefix+"trackside")}
   ${categoryCard("DUE","💰","cat-due",0,prefix+"due")}
+  <div class="category-card cat-total-input"><div><div class="cat-icon">💎</div><div class="cat-name">TOTAL</div></div><div class="amount" id="${prefix}totalDisplay">Rs. 0.00</div></div>
  </div>`;
 }
+function updateStakeTotal(prefix=""){
+ const a=Number($(prefix+"australian")?.value||0),e=Number($(prefix+"england")?.value||0),t=Number($(prefix+"trackside")?.value||0);
+ const display=$(prefix+"totalDisplay");if(display)display.textContent=money(a+e+t);
+}
+document.addEventListener("input",function(e){
+ const id=e.target.id||"";
+ ["","request_","manual"].forEach(prefix=>{
+  if(["australian","england","trackside","due"].some(x=>id===prefix+x))updateStakeTotal(prefix);
+ });
+});
 function stakeValueCards(data){
  const x=data||{};
  return `<div class="category-grid">
-  ${categoryCard("AUSTRALIAN","🇦🇺","cat-australian",x.australian)}
-  ${categoryCard("ENGLAND","🇬🇧","cat-england",x.england)}
-  ${categoryCard("TRACKSIDE","🏇","cat-trackside",x.trackside)}
-  ${categoryCard("DUE","💰","cat-due",x.due)}
- </div>
- <div class="category-card cat-total">
-  <div><div class="cat-icon">💶</div><div class="cat-name">TOTAL • DUE EXCLUDED</div></div>
-  <div class="amount">${money(x.total)}</div>
- </div>`;
+ ${categoryCard("AUSTRALIAN","🇦🇺","cat-australian",x.australian)}
+ ${categoryCard("ENGLAND","🇬🇧","cat-england",x.england)}
+ ${categoryCard("TRACKSIDE","🏇","cat-trackside",x.trackside)}
+ ${categoryCard("DUE","💰","cat-due",x.due)}
+ </div><div class="category-card cat-total"><div><div class="cat-icon">💶</div><div class="cat-name">TOTAL • DUE EXCLUDED</div></div><div class="amount">${money(x.total)}</div></div>`;
 }
-function sumRows(rows){
- const s={australian:0,england:0,trackside:0,due:0,total:0};
- (rows||[]).forEach(r=>{
-  Object.keys(s).forEach(k=>s[k]+=Number(r[k]||0));
- });
- return s;
-}
+function sumRows(rows){const s={australian:0,england:0,trackside:0,due:0,total:0};(rows||[]).forEach(r=>{Object.keys(s).forEach(k=>s[k]+=Number(r[k]||0));});return s;}
 
 /* DASHBOARDS */
 async function dashboardPage(){
  if(ROLE==="ADMIN2"){
-  await loadAdminData();
-
-  const cs=ADMIN_DATA.centers||[];
-  const approved=cs.filter(c=>c.status==="APPROVED").length;
-  const pending=cs.filter(c=>c.status==="PENDING").length;
-  const blocked=cs.filter(c=>c.status==="BLOCKED").length;
-
-  $("content").innerHTML=`
-   <h2>Admin 2 Dashboard</h2>
-   <div class="grid">
-    <div class="stat"><small>REGISTERED CENTERS</small><b>${cs.length}</b></div>
-    <div class="stat"><small>APPROVED CENTERS</small><b>${approved}</b></div>
-    <div class="stat"><small>PENDING APPROVALS</small><b>${pending}</b></div>
-    <div class="stat"><small>BLOCKED CENTERS</small><b>${blocked}</b></div>
-    <div class="stat"><small>REGISTERED DEVICES</small><b>${ADMIN_DATA.devices.length}</b></div>
-    <div class="stat"><small>MAINTENANCE</small><b>${ADMIN_DATA.maintenance?"ON":"OFF"}</b></div>
-   </div>
-   <div class="panel" style="margin-top:14px">
-    <h3>SYSTEM CONTROL</h3>
-    <button class="btn" onclick="openPage('system')">SYSTEM ACCESS</button>
-    <button class="btn gray" onclick="openPage('centers')">CENTER MANAGEMENT</button>
-    <button class="btn gray" onclick="openPage('devices')">DEVICE MANAGEMENT</button>
-   </div>`;
-  return;
+  await loadAdminData();const cs=ADMIN_DATA.centers||[],approved=cs.filter(c=>c.status==="APPROVED").length,pending=cs.filter(c=>c.status==="PENDING").length,blocked=cs.filter(c=>c.status==="BLOCKED").length;
+  $("content").innerHTML=`<h2>Admin 2 Dashboard</h2><div class="grid">
+  <div class="stat"><small>REGISTERED CENTERS</small><b>${cs.length}</b></div><div class="stat"><small>APPROVED CENTERS</small><b>${approved}</b></div><div class="stat"><small>PENDING APPROVALS</small><b>${pending}</b></div><div class="stat"><small>BLOCKED CENTERS</small><b>${blocked}</b></div><div class="stat"><small>REGISTERED DEVICES</small><b>${ADMIN_DATA.devices.length}</b></div><div class="stat"><small>MAINTENANCE</small><b>${ADMIN_DATA.maintenance?"ON":"OFF"}</b></div></div>
+  <div class="panel" style="margin-top:14px"><h3>SYSTEM CONTROL</h3><button class="btn" onclick="openPage('system')">SYSTEM ACCESS</button><button class="btn gray" onclick="openPage('centers')">CENTER MANAGEMENT</button><button class="btn gray" onclick="openPage('devices')">DEVICE MANAGEMENT</button></div>`;return;
  }
-
  if(ROLE==="CENTER"){
-  const r=await api("history",{token:TOKEN,date:todayISO()});
-  if(!r.ok)throw new Error(r.error||"Could not load dashboard");
-
-  const sums=sumRows(r.rows);
-
-  $("content").innerHTML=`
-   <h2>${escapeHTML(CENTER)} Dashboard</h2>
-   <div class="report-head">
-    <b>${escapeHTML(CENTER)}</b>
-    <div class="muted">BUSINESS DATE: ${todayISO()}</div>
-   </div>
-   ${stakeValueCards(sums)}
-   <button class="btn" onclick="openPage('newstake')">ADD NEW STAKE</button>
-   <button class="btn gray" onclick="openPage('records')">VIEW RECORDS</button>`;
+  const r=await api("history",{token:TOKEN,date:todayISO()});if(!r.ok)throw new Error(r.error||"Could not load dashboard");const sums=sumRows(r.rows);
+  $("content").innerHTML=`<h2>${escapeHTML(CENTER)} Dashboard</h2><div class="report-head"><b>${escapeHTML(CENTER)}</b><div class="muted">BUSINESS DATE: ${todayISO()}</div></div>${stakeValueCards(sums)}<button class="btn" onclick="openPage('newstake')">ADD NEW STAKE</button><button class="btn gray" onclick="openPage('records')">VIEW RECORDS</button>`;
  }
 }
 
 /* ADMIN 2 PAGES */
 async function systemPage(){
- await loadAdminData();
- const on=!!ADMIN_DATA.maintenance;
-
- $("content").innerHTML=`
-  <h2>System Access</h2>
-  <div class="panel">
-   <h3>MAINTENANCE CONTROL</h3>
-   <div class="notice ${on?"error":"success"}">SYSTEM STATUS: <b>${on?"UNDER MAINTENANCE":"ACTIVE"}</b></div>
-   <button class="btn ${on?"green":"red"}" onclick="setMaintenance('${on?"OFF":"ON"}')">
-    TURN MAINTENANCE ${on?"OFF":"ON"}
-   </button>
-  </div>
-  <div class="panel">
-   <h3>CENTER ACCESS SUMMARY</h3>
-   <div class="grid">
-    <div class="stat"><small>ALL CENTERS</small><b>${ADMIN_DATA.centers.length}</b></div>
-    <div class="stat"><small>REGISTERED DEVICES</small><b>${ADMIN_DATA.devices.length}</b></div>
-   </div>
-  </div>`;
+ await loadAdminData();const on=!!ADMIN_DATA.maintenance;
+ $("content").innerHTML=`<h2>System Access</h2><div class="panel"><h3>MAINTENANCE CONTROL</h3><div class="notice ${on?"error":"success"}">SYSTEM STATUS: <b>${on?"UNDER MAINTENANCE":"ACTIVE"}</b></div><button class="btn ${on?"green":"red"}" onclick="setMaintenance('${on?"OFF":"ON"}')">TURN MAINTENANCE ${on?"OFF":"ON"}</button></div><div class="panel"><h3>CENTER ACCESS SUMMARY</h3><div class="grid"><div class="stat"><small>ALL CENTERS</small><b>${ADMIN_DATA.centers.length}</b></div><div class="stat"><small>REGISTERED DEVICES</small><b>${ADMIN_DATA.devices.length}</b></div></div></div>`;
 }
-async function setMaintenance(value){
- if(!confirm("Set maintenance "+value+"?"))return;
- const r=await api("maintenance",{token:TOKEN,value});
- if(!r.ok){alert(r.error||"Update failed");return}
- await systemPage();
-}
+async function setMaintenance(value){if(!confirm("Set maintenance "+value+"?"))return;const r=await api("maintenance",{token:TOKEN,value});if(!r.ok){alert(r.error||"Update failed");return;}await systemPage();}
 async function centersPage(){
- await loadAdminData();
- const centers=ADMIN_DATA.centers||[];
-
- $("content").innerHTML=`
-  <h2>Center Management</h2>
-  <div class="notice">Admin 2 approval is required before a center can log in.</div>
-  <button class="btn gray" onclick="centersPage()">REFRESH CENTERS</button>
-  <div class="section-title">REGISTERED CENTERS (${centers.length})</div>
-  ${centers.map(c=>`
-   <div class="item">
-    <div class="row"><b>${escapeHTML(c.name)}</b>${statusTag(c.status)}</div>
-    <div class="muted">Created: ${escapeHTML(c.created)}</div>
-    <div class="actions">
-     <button class="btn green small" onclick="approveCenter('${escapeHTML(c.name)}','APPROVED')">APPROVE</button>
-     <button class="btn red small" onclick="approveCenter('${escapeHTML(c.name)}','BLOCKED')">BLOCK</button>
-     <button class="btn gray small" onclick="approveCenter('${escapeHTML(c.name)}','PENDING')">PENDING</button>
-    </div>
-   </div>`).join("")||'<div class="notice">No registered centers.</div>'}`;
+ await loadAdminData();const centers=ADMIN_DATA.centers||[];
+ $("content").innerHTML=`<h2>Center Management</h2><div class="notice">Admin 2 approval is required before a center can log in.</div><button class="btn gray" onclick="centersPage()">REFRESH CENTERS</button><div class="section-title">REGISTERED CENTERS (${centers.length})</div>
+ ${centers.map(c=>`<div class="item"><div class="row"><b>${escapeHTML(c.name)}</b>${statusTag(c.status)}</div><div class="muted">Created: ${escapeHTML(c.created)}</div><div class="actions"><button class="btn green small" onclick="approveCenter('${escapeHTML(c.name)}','APPROVED')">APPROVE</button><button class="btn red small" onclick="approveCenter('${escapeHTML(c.name)}','BLOCKED')">BLOCK</button><button class="btn gray small" onclick="approveCenter('${escapeHTML(c.name)}','PENDING')">PENDING</button></div></div>`).join("")||'<div class="notice">No registered centers.</div>'}`;
 }
-async function approveCenter(center,status){
- const r=await api("approve",{token:TOKEN,center,status});
- if(!r.ok){alert(r.error||"Could not update center");return}
- await centersPage();
-}
+async function approveCenter(center,status){const r=await api("approve",{token:TOKEN,center,status});if(!r.ok){alert(r.error||"Could not update center");return;}await centersPage();}
 async function devicesPage(){
- await loadAdminData();
- const devices=ADMIN_DATA.devices||[];
-
- $("content").innerHTML=`
-  <h2>Device Management</h2>
-  <div class="notice">Each center can use a maximum of 2 devices.</div>
-  <button class="btn gray" onclick="devicesPage()">REFRESH DEVICES</button>
-  ${devices.map(d=>`
-   <div class="item">
-    <b>${escapeHTML(d.center)}</b>
-    <div class="muted">${escapeHTML(d.deviceName)} • ${escapeHTML(d.deviceId)}</div>
-    <div class="muted">Last active: ${escapeHTML(d.lastSeen)}</div>
-    <button class="btn red small" onclick="removeDevice('${escapeHTML(d.center)}','${escapeHTML(d.deviceId)}')">REMOVE DEVICE</button>
-   </div>`).join("")||'<div class="notice">No devices registered.</div>'}`;
+ await loadAdminData();const devices=ADMIN_DATA.devices||[];
+ $("content").innerHTML=`<h2>Device Management</h2><div class="notice">Each center can use a maximum of 2 devices.</div><button class="btn gray" onclick="devicesPage()">REFRESH DEVICES</button>
+ ${devices.map(d=>`<div class="item"><b>${escapeHTML(d.center)}</b><div class="muted">${escapeHTML(d.deviceName)} • ${escapeHTML(d.deviceId)}</div><div class="muted">Last active: ${escapeHTML(d.lastSeen)}</div><button class="btn red small" onclick="removeDevice('${escapeHTML(d.center)}','${escapeHTML(d.deviceId)}')">REMOVE DEVICE</button></div>`).join("")||'<div class="notice">No registered devices.</div>'}`;
 }
-async function removeDevice(center,id){
- if(!confirm("Remove this device?"))return;
- const r=await api("removeDevice",{token:TOKEN,center,deviceId:id});
- if(!r.ok){alert(r.error||"Could not remove device");return}
- await devicesPage();
-}
+async function removeDevice(center,id){if(!confirm("Remove this device?"))return;const r=await api("removeDevice",{token:TOKEN,center,deviceId:id});if(!r.ok){alert(r.error||"Could not remove device");return;}await devicesPage();}
 
 /* CENTER STAKE ENTRY */
 async function newStakePage(){
  if(ROLE!=="CENTER")return;
-
- $("content").innerHTML=`
-  <h2>New Stake Entry</h2>
-  <div class="report-head">
-   <b>${escapeHTML(CENTER)}</b>
-   <div class="muted">BUSINESS DATE: ${todayISO()}</div>
-  </div>
-  <div class="panel">
-   <h3>ENTER STAKE AMOUNTS</h3>
-   <label class="muted">Select Stake Date</label>
-   <input id="stakeDate" type="date" value="${todayISO()}">
-   ${stakeInputCards()}
-   <div class="notice">Due is recorded separately and excluded from Total.</div>
-   <button class="btn green" onclick="saveStake()">SAVE STAKE</button>
-   <button class="btn gray" onclick="clearStakeFields()">CLEAR FIELDS</button>
-   <div id="saveMessage"></div>
-  </div>
-  <div class="panel">
-   <h3>SEND STAKE REQUEST TO ANOTHER CENTER</h3>
-   <p class="muted">Send a stake entry request to Admin 2 for another approved center.</p>
-   <label class="muted">Target Center</label>
-   <select id="requestTarget"><option value="">Loading centers...</option></select>
-   <label class="muted">Business Date</label>
-   <input id="requestDate" type="date" value="${todayISO()}">
-   ${stakeInputCards("request_")}
-   <label class="muted">Message (Optional)</label>
-   <textarea id="requestMessage" rows="2" placeholder="Enter a note for Admin 2"></textarea>
-   <button class="btn" onclick="sendOtherRequest()">SEND OTHER CENTER REQUEST</button>
-   <div id="requestMessageResult"></div>
-  </div>`;
-
+ $("content").innerHTML=`<h2>New Stake Entry</h2><div class="report-head"><b>${escapeHTML(CENTER)}</b><div class="muted">BUSINESS DATE: ${todayISO()}</div></div>
+ <div class="panel"><h3>ENTER STAKE AMOUNTS</h3><label class="muted">Select Stake Date</label><input id="stakeDate" type="date" value="${todayISO()}">
+ ${stakeInputCards()}<div class="notice">Due is recorded separately and excluded from Total.</div><button class="btn green" onclick="saveStake()">SAVE STAKE</button><button class="btn gray" onclick="clearStakeFields()">CLEAR FIELDS</button><div id="saveMessage"></div></div>
+ <div class="panel"><h3>SEND STAKE REQUEST TO ANOTHER CENTER</h3><p class="muted">Send a stake entry request to Admin 2 for another approved center.</p><label class="muted">Target Center</label><select id="requestTarget"><option value="">Loading centers...</option></select><label class="muted">Business Date</label><input id="requestDate" type="date" value="${todayISO()}">
+ ${stakeInputCards("request_")}<label class="muted">Message (Optional)</label><textarea id="requestMessage" rows="2" placeholder="Enter a note for Admin 2"></textarea><button class="btn" onclick="sendOtherRequest()">SEND OTHER CENTER REQUEST</button><div id="requestMessageResult"></div></div>`;
  loadRequestTargets();
 }
-
-function clearStakeFields(){
- ["australian","england","trackside","due"].forEach(id=>$(id).value="");
-}
-
+function clearStakeFields(){["australian","england","trackside","due"].forEach(id=>$(id).value="");updateStakeTotal();}
 async function saveStake(){
- if(ROLE!=="CENTER")return;
-
- const date=$("stakeDate").value;
- if(!date){$("saveMessage").innerHTML='<div class="notice error">Select stake date.</div>';return}
-
- const data={
-  token:TOKEN,date:date,
-  australian:$("australian").value||0,
-  england:$("england").value||0,
-  trackside:$("trackside").value||0,
-  due:$("due").value||0
- };
-
+ if(ROLE!=="CENTER")return;const date=$("stakeDate").value;if(!date){$("saveMessage").innerHTML='<div class="notice error">Select stake date.</div>';return;}
+ const data={token:TOKEN,date,australian:$("australian").value||0,england:$("england").value||0,trackside:$("trackside").value||0,due:$("due").value||0};
  $("saveMessage").innerHTML='<div class="notice">Saving...</div>';
-
- try{
-  const r=await api("save",data);
-
-  if(!r.ok){
-   $("saveMessage").innerHTML=`<div class="notice error">${escapeHTML(r.error||"Save failed")}</div>`;
-   return;
-  }
-
-  $("saveMessage").innerHTML=
-   `<div class="notice success">Stake saved successfully. Date: ${escapeHTML(r.date)} • Total: ${money(r.total)}</div>`;
-
-  clearStakeFields();
- }catch(e){
-  $("saveMessage").innerHTML=`<div class="notice error">${escapeHTML(e.message)}</div>`;
- }
+ try{const r=await api("save",data);if(!r.ok){$("saveMessage").innerHTML=`<div class="notice error">${escapeHTML(r.error||"Save failed")}</div>`;return;}
+ $("saveMessage").innerHTML=`<div class="notice success">Stake saved successfully. Date: ${escapeHTML(r.date)} • Total: ${money(r.total)}</div>`;clearStakeFields();
+ }catch(e){$("saveMessage").innerHTML=`<div class="notice error">${escapeHTML(e.message)}</div>`;}
 }
-
 async function loadRequestTargets(){
- const select=$("requestTarget");
- if(!select)return;
-
- try{
-  const r=await api("centerTargets",{token:TOKEN});
-  if(!r.ok){
-   select.innerHTML='<option value="">Could not load centers</option>';
-   return;
-  }
-
-  select.innerHTML='<option value="">Select another center</option>'+
-   (r.centers||[]).map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("");
- }catch(e){
-  if(select)select.innerHTML='<option value="">Could not load centers</option>';
- }
+ const select=$("requestTarget");if(!select)return;
+ try{const r=await api("centerTargets",{token:TOKEN});if(!r.ok){select.innerHTML='<option value="">Could not load centers</option>';return;}
+ select.innerHTML='<option value="">Select another center</option>'+(r.centers||[]).map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("");
+ }catch(e){if(select)select.innerHTML='<option value="">Could not load centers</option>';}
 }
-
 async function sendOtherRequest(){
- const targetCenter=$("requestTarget").value;
- if(!targetCenter){alert("Select target center.");return}
-
- const data={
-  token:TOKEN,targetCenter,date:$("requestDate").value,
-  australian:$("request_australian").value||0,
-  england:$("request_england").value||0,
-  trackside:$("request_trackside").value||0,
-  due:$("request_due").value||0
- };
-
+ const targetCenter=$("requestTarget").value;if(!targetCenter){alert("Select target center.");return;}
+ const data={token:TOKEN,targetCenter,date:$("requestDate").value,australian:$("request_australian").value||0,england:$("request_england").value||0,trackside:$("request_trackside").value||0,due:$("request_due").value||0};
  $("requestMessageResult").innerHTML='<div class="notice">Sending request...</div>';
-
- try{
-  const r=await api("otherRequestSend",data);
-  $("requestMessageResult").innerHTML=r.ok?
-   '<div class="notice success">Request sent to Admin 2 successfully.</div>':
-   `<div class="notice error">${escapeHTML(r.error||"Request failed")}</div>`;
- }catch(e){
-  $("requestMessageResult").innerHTML=`<div class="notice error">${escapeHTML(e.message)}</div>`;
- }
+ try{const r=await api("otherRequestSend",data);$("requestMessageResult").innerHTML=r.ok?'<div class="notice success">Request sent to Admin 2 successfully.</div>':`<div class="notice error">${escapeHTML(r.error||"Request failed")}</div>`;}
+ catch(e){$("requestMessageResult").innerHTML=`<div class="notice error">${escapeHTML(e.message)}</div>`;}
 }
 
 /* CENTER RECORDS */
 async function recordsPage(){
- $("content").innerHTML=`
-  <h2>Stake Records</h2>
-  <label class="muted">Select Business Date</label>
-  <input id="recordDate" type="date" value="${todayISO()}">
-  <button class="btn" onclick="loadRecords()">VIEW RECORDS</button>
-  <div id="recordsResult"></div>`;
-
- await loadRecords();
+ $("content").innerHTML=`<h2>Stake Records</h2><label class="muted">Select Business Date</label><input id="recordDate" type="date" value="${todayISO()}"><button class="btn" onclick="loadRecords()">VIEW RECORDS</button><div id="recordsResult"></div>`;await loadRecords();
 }
-
 async function loadRecords(){
- const date=$("recordDate").value;
- const r=await api("history",{token:TOKEN,date});
-
- if(!r.ok){
-  $("recordsResult").innerHTML=`<div class="notice error">${escapeHTML(r.error)}</div>`;
-  return;
- }
-
+ const date=$("recordDate").value,r=await api("history",{token:TOKEN,date});
+ if(!r.ok){$("recordsResult").innerHTML=`<div class="notice error">${escapeHTML(r.error)}</div>`;return;}
  const sums=sumRows(r.rows);
-
- $("recordsResult").innerHTML=(r.rows||[]).length?`
-  <div class="report-head"><b>${escapeHTML(CENTER)}</b><div>BUSINESS DATE: ${escapeHTML(date)}</div></div>
-  ${stakeValueCards(sums)}
-  <div class="notice">Entries saved: ${(r.rows||[]).length}</div>`:
-  '<div class="notice">No records found for this date.</div>';
+ $("recordsResult").innerHTML=(r.rows||[]).length?`<div class="report-head"><b>${escapeHTML(CENTER)}</b><div>BUSINESS DATE: ${escapeHTML(date)}</div></div>${stakeValueCards(sums)}<div class="notice">Entries saved: ${(r.rows||[]).length}</div>`:'<div class="notice">No records found for this date.</div>';
 }
 
 /* ADMIN 1 REPORT */
 async function reportsPage(){
- if(ROLE!=="ADMIN1")return;
-
- await loadApprovedCenters();
- const names=approvedNames();
-
- if(!names.length){
-  $("content").innerHTML='<h2>Daily Reports</h2><div class="notice">No approved centers found.</div>';
-  return;
- }
-
- $("content").innerHTML=`
-  <h2>Daily Reports</h2>
-  <div class="panel">
-   <label class="muted">Select Center</label>
-   <select id="reportCenter">
-    <option value="ALL">ALL CENTERS</option>
-    ${names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("")}
-   </select>
-   <label class="muted">Select Business Date</label>
-   <input id="reportDate" type="date" value="${todayISO()}">
-   <button class="btn" onclick="loadReport()">VIEW REPORT</button>
-  </div>
-  <div id="reportResult"></div>`;
-
- $("reportCenter").addEventListener("change",loadReport);
- $("reportDate").addEventListener("change",loadReport);
- await loadReport();
+ if(ROLE!=="ADMIN1")return;await loadApprovedCenters();const names=approvedNames();
+ if(!names.length){$("content").innerHTML='<h2>Daily Reports</h2><div class="notice">No approved centers found.</div>';return;}
+ $("content").innerHTML=`<h2>Daily Reports</h2><div class="panel"><label class="muted">Select Center</label><select id="reportCenter"><option value="ALL">ALL CENTERS</option>${names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("")}</select><label class="muted">Select Business Date</label><input id="reportDate" type="date" value="${todayISO()}"><button class="btn" onclick="loadReport()">VIEW REPORT</button></div><div id="reportResult"></div>`;
+ $("reportCenter").addEventListener("change",loadReport);$("reportDate").addEventListener("change",loadReport);await loadReport();
 }
-
 async function loadReport(){
- if(ROLE!=="ADMIN1")return;
-
- const date=$("reportDate")?.value||todayISO();
- const center=$("reportCenter")?.value||"ALL";
-
- $("reportResult").innerHTML='<div class="notice">Loading report...</div>';
-
- const r=await api("report",{token:TOKEN,date,center});
-
- if(!r.ok){
-  $("reportResult").innerHTML=`<div class="notice error">${escapeHTML(r.error||"Report loading failed")}</div>`;
-  return;
- }
-
- const rows=r.rows||[];
- const total=r.total||{};
- let cards="";
-
- if(center==="ALL"){
-  cards=rows.map(x=>`
-   <div class="panel">
-    <div class="report-head"><b>${escapeHTML(x.center)}</b><div>${escapeHTML(date)}</div></div>
-    ${stakeValueCards(x)}
-   </div>`).join("");
- }else{
-  const x=rows[0]||{australian:0,england:0,trackside:0,due:0,total:0};
-  cards=`
-   <div class="report-head"><b>${escapeHTML(center)}</b><div>BUSINESS DATE: ${escapeHTML(date)}</div></div>
-   ${stakeValueCards(x)}`;
- }
-
- $("reportResult").innerHTML=`
-  <div class="panel">
-   <div class="row">
-    <h3>REPORT PREVIEW</h3>
-    <button class="btn screenshot-btn small" onclick="takeReportScreenshot()">📸 SCREENSHOT</button>
-   </div>
-   <div id="reportCapture" class="report-capture">
-    <div class="report-head">
-     <h2>DAILY STAKE REPORT</h2>
-     <div>MULTI CENTER MANAGEMENT SYSTEM</div>
-     <div>BUSINESS DATE: ${escapeHTML(date)}</div>
-     <div>CENTER: ${escapeHTML(center==="ALL"?"ALL CENTERS":center)}</div>
-    </div>
-    ${cards||'<div class="notice">No report data found.</div>'}
-    ${center==="ALL"?`
-     <div class="category-card cat-total">
-      <div><div class="cat-icon">💎</div><div class="cat-name">GRAND TOTAL • DUE EXCLUDED</div></div>
-      <div class="amount">${money(total.total)}</div>
-     </div>`:""}
-    <div style="font-size:10px;color:#aa9bbd;margin-top:16px;text-align:center">
-     DAILY STAKE • ${escapeHTML(date)}
-    </div>
-   </div>
-  </div>`;
+ if(ROLE!=="ADMIN1")return;const date=$("reportDate")?.value||todayISO(),center=$("reportCenter")?.value||"ALL";
+ $("reportResult").innerHTML='<div class="notice">Loading report...</div>';const r=await api("report",{token:TOKEN,date,center});
+ if(!r.ok){$("reportResult").innerHTML=`<div class="notice error">${escapeHTML(r.error||"Report loading failed")}</div>`;return;}
+ const rows=r.rows||[],total=r.total||{};let cards="";
+ if(center==="ALL")cards=rows.map(x=>`<div class="panel"><div class="report-head"><b>${escapeHTML(x.center)}</b><div>${escapeHTML(date)}</div></div>${stakeValueCards(x)}</div>`).join("");
+ else{const x=rows[0]||{australian:0,england:0,trackside:0,due:0,total:0};cards=`<div class="report-head"><b>${escapeHTML(center)}</b><div>BUSINESS DATE: ${escapeHTML(date)}</div></div>${stakeValueCards(x)}`;}
+ $("reportResult").innerHTML=`<div class="panel"><div class="row"><h3>REPORT PREVIEW</h3><button class="btn screenshot-btn small" onclick="takeReportScreenshot()">📸 SCREENSHOT</button></div><div id="reportCapture" class="report-capture"><div class="report-head"><h2>DAILY STAKE REPORT</h2><div>MULTI CENTER MANAGEMENT SYSTEM</div><div>BUSINESS DATE: ${escapeHTML(date)}</div><div>CENTER: ${escapeHTML(center==="ALL"?"ALL CENTERS":center)}</div></div>${cards||'<div class="notice">No report data found.</div>'}${center==="ALL"?`<div class="category-card cat-total"><div><div class="cat-icon">💎</div><div class="cat-name">GRAND TOTAL • DUE EXCLUDED</div></div><div class="amount">${money(total.total)}</div></div>`:""}<div style="font-size:10px;color:#aa9bbd;margin-top:16px;text-align:center">DAILY STAKE • ${escapeHTML(date)}</div></div></div>`;
 }
-
 async function takeReportScreenshot(){
- if(ROLE!=="ADMIN1")return;
-
- const target=$("reportCapture");
- if(!target){alert("Load a report first.");return}
-
- if(!window.html2canvas){
-  alert("Screenshot tool is still loading. Try again.");
-  return;
- }
-
- try{
-  const canvas=await html2canvas(target,{
-   scale:2,backgroundColor:"#090711",useCORS:true
-  });
-
-  const link=document.createElement("a");
-  link.download="Daily-Stake-"+$("reportCenter").value+"-"+$("reportDate").value+".png";
-  link.href=canvas.toDataURL("image/png");
-  link.click();
- }catch(e){
-  alert("Screenshot failed: "+e.message);
- }
+ if(ROLE!=="ADMIN1")return;const target=$("reportCapture");if(!target){alert("Load a report first.");return;}if(!window.html2canvas){alert("Screenshot tool is still loading. Try again.");return;}
+ try{const canvas=await html2canvas(target,{scale:2,backgroundColor:"#090711",useCORS:true});const link=document.createElement("a");link.download="Daily-Stake-"+$("reportCenter").value+"-"+$("reportDate").value+".png";link.href=canvas.toDataURL("image/png");link.click();}
+ catch(e){alert("Screenshot failed: "+e.message);}
 }
 
 /* ADMIN 2 MANUAL ENTRY */
 async function manualPage(){
- await loadAdminData();
- const names=centerNames();
-
- $("content").innerHTML=`
-  <h2>Manual Stake Entry</h2>
-  <div class="panel">
-   <label class="muted">Select Center</label>
-   <select id="manualCenter">
-    ${names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("")}
-   </select>
-   <label class="muted">Business Date</label>
-   <input id="manualDate" type="date" value="${todayISO()}">
-   ${stakeInputCards("manual")}
-   <button class="btn green" onclick="saveManual()">SAVE MANUAL STAKE</button>
-   <div id="manualMessage"></div>
-  </div>`;
+ await loadAdminData();const names=centerNames();
+ $("content").innerHTML=`<h2>Manual Stake Entry</h2><div class="panel"><label class="muted">Select Center</label><select id="manualCenter">${names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("")}</select><label class="muted">Business Date</label><input id="manualDate" type="date" value="${todayISO()}">${stakeInputCards("manual")}<button class="btn green" onclick="saveManual()">SAVE MANUAL STAKE</button><div id="manualMessage"></div></div>`;
 }
-
 async function saveManual(){
- const date=$("manualDate").value;
- if(!date){$("manualMessage").innerHTML='<div class="notice error">Select business date.</div>';return}
-
+ const date=$("manualDate").value;if(!date){$("manualMessage").innerHTML='<div class="notice error">Select business date.</div>';return;}
  $("manualMessage").innerHTML='<div class="notice">Saving manual stake...</div>';
-
  try{
-  const r=await api("manualSave",{
-   token:TOKEN,
-   center:$("manualCenter").value,
-   date:date,
-   australian:$("manualaustralian").value||0,
-   england:$("manualengland").value||0,
-   trackside:$("manualtrackside").value||0,
-   due:$("manualdue").value||0
-  });
-
-  $("manualMessage").innerHTML=r.ok?
-   `<div class="notice success">Manual stake saved. Date: ${escapeHTML(r.date)} • Total: ${money(r.total)}</div>`:
-   `<div class="notice error">${escapeHTML(r.error||"Save failed")}</div>`;
-
-  if(r.ok){
-   ["manualaustralian","manualengland","manualtrackside","manualdue"].forEach(id=>$(id).value="");
-  }
- }catch(e){
-  $("manualMessage").innerHTML=`<div class="notice error">${escapeHTML(e.message)}</div>`;
- }
+  const r=await api("manualSave",{token:TOKEN,center:$("manualCenter").value,date,australian:$("manualaustralian").value||0,england:$("manualengland").value||0,trackside:$("manualtrackside").value||0,due:$("manualdue").value||0});
+  $("manualMessage").innerHTML=r.ok?`<div class="notice success">Manual stake saved. Date: ${escapeHTML(r.date)} • Total: ${money(r.total)}</div>`:`<div class="notice error">${escapeHTML(r.error||"Save failed")}</div>`;
+  if(r.ok){["manualaustralian","manualengland","manualtrackside","manualdue"].forEach(id=>$(id).value="");updateStakeTotal("manual");}
+ }catch(e){$("manualMessage").innerHTML=`<div class="notice error">${escapeHTML(e.message)}</div>`;}
 }
 
 /* ADMIN 2 OTHER CENTER REQUESTS */
 async function requestsPage(){
- const r=await api("otherRequests",{token:TOKEN});
- if(!r.ok)throw new Error(r.error||"Could not load requests");
-
+ const r=await api("otherRequests",{token:TOKEN});if(!r.ok)throw new Error(r.error||"Could not load requests");
  const requests=(r.requests||[]).filter(q=>q.status!=="ENTERED");
-
- $("content").innerHTML=`
-  <h2>Other Center Stake Requests</h2>
-  ${requests.map(q=>`
-   <div class="item">
-    <b>${escapeHTML(q.fromCenter)}</b>
-    <div class="muted">Target Center: ${escapeHTML(q.targetCenter)} • Date: ${escapeHTML(q.date)}</div>
-    <div class="muted">Australian: ${money(q.australian)} | England: ${money(q.england)}</div>
-    <div class="muted">Trackside: ${money(q.trackside)} | Due: ${money(q.due)}</div>
-    <div class="muted">Total (Due excluded): ${money(q.total)}</div>
-    <button class="btn green small" onclick="enterRequest('${escapeHTML(q.id)}','${escapeHTML(q.targetCenter)}','${escapeHTML(q.date)}','${q.australian}','${q.england}','${q.trackside}','${q.due}')">ENTER STAKE</button>
-   </div>`).join("")||'<div class="notice">No pending requests.</div>'}`;
+ $("content").innerHTML=`<h2>Other Center Stake Requests</h2>${requests.map(q=>`<div class="item"><b>${escapeHTML(q.fromCenter)}</b><div class="muted">Target Center: ${escapeHTML(q.targetCenter)} • Date: ${escapeHTML(q.date)}</div><div class="muted">Australian: ${money(q.australian)} | England: ${money(q.england)}</div><div class="muted">Trackside: ${money(q.trackside)} | Due: ${money(q.due)}</div><div class="muted">Total (Due excluded): ${money(q.total)}</div><button class="btn green small" onclick="enterRequest('${escapeHTML(q.id)}','${escapeHTML(q.targetCenter)}','${escapeHTML(q.date)}','${q.australian}','${q.england}','${q.trackside}','${q.due}')">ENTER STAKE</button></div>`).join("")||'<div class="notice">No pending requests.</div>'}`;
 }
-
 async function enterRequest(id,center,date,australian,england,trackside,due){
  if(!confirm("Save this stake for "+center+"?"))return;
-
- const r=await api("manualSave",{
-  token:TOKEN,center,date,australian,england,trackside,due
- });
-
- if(!r.ok){alert(r.error||"Could not save request");return}
-
- const marked=await api("markRequestEntered",{token:TOKEN,id});
- if(!marked.ok){alert("Stake saved, but request status could not be updated.");return}
-
- alert("Request stake saved successfully.");
- await requestsPage();
+ const r=await api("manualSave",{token:TOKEN,center,date,australian,england,trackside,due});
+ if(!r.ok){alert(r.error||"Could not save request");return;}
+ const marked=await api("markRequestEntered",{token:TOKEN,id});if(!marked.ok){alert("Stake saved, but request status could not be updated.");return;}
+ alert("Request stake saved successfully.");await requestsPage();
 }
 
 /* PRIVATE MESSAGES */
 async function messagesPage(){
  const isAdmin=ROLE==="ADMIN1"||ROLE==="ADMIN2";
-
  if(isAdmin){
-  if(ROLE==="ADMIN2")await loadAdminData();
-  else await loadApprovedCenters();
-
+  if(ROLE==="ADMIN2")await loadAdminData();else await loadApprovedCenters();
   const names=ROLE==="ADMIN2"?centerNames():approvedNames();
-
-  $("content").innerHTML=`
-   <h2>Private Messages</h2>
-   <label class="muted">Select Center</label>
-   <select id="chatCenter" onchange="loadMessages()">
-    ${names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("")}
-   </select>
-   <div id="chatArea"></div>`;
- }else{
-  $("content").innerHTML=`
-   <h2>Private Messages</h2>
-   <div class="notice">Send a private message to Admin 1 or Admin 2.</div>
-   <label class="muted">Send To</label>
-   <select id="chatTarget">
-    <option value="ADMIN1">Admin 1</option>
-    <option value="ADMIN2">Admin 2</option>
-   </select>
-   <div id="chatArea"></div>`;
- }
-
- await loadMessages();
- CHAT_TIMER=setInterval(()=>loadMessages(true),15000);
+  $("content").innerHTML=`<h2>Private Messages</h2><label class="muted">Select Center</label><select id="chatCenter" onchange="loadMessages()">${names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("")}</select><div id="chatArea"></div>`;
+ }else{$("content").innerHTML=`<h2>Private Messages</h2><div class="notice">Send a private message to Admin 1 or Admin 2.</div><label class="muted">Send To</label><select id="chatTarget"><option value="ADMIN1">Admin 1</option><option value="ADMIN2">Admin 2</option></select><div id="chatArea"></div>`;}
+ await loadMessages();CHAT_TIMER=setInterval(()=>loadMessages(true),15000);
 }
-
 async function loadMessages(silent=false){
- const isAdmin=ROLE==="ADMIN1"||ROLE==="ADMIN2";
- const center=isAdmin?($("chatCenter")?.value||""):CENTER;
-
- if(!center)return;
-
+ const isAdmin=ROLE==="ADMIN1"||ROLE==="ADMIN2",center=isAdmin?($("chatCenter")?.value||""):CENTER;if(!center)return;
  const r=await api("chatGet",{token:TOKEN,center});
-
- if(!r.ok){
-  if(!silent)$("chatArea").innerHTML=`<div class="notice error">${escapeHTML(r.error||"Messages unavailable")}</div>`;
-  return;
- }
-
- const msgs=r.messages||[];
- const html=msgs.map(m=>`
-  <div class="item">
-   <b>${escapeHTML(m.senderRole||"Message")} → ${escapeHTML(m.recipientRole||"")}</b>
-   <div style="margin-top:6px">${escapeHTML(m.message)}</div>
-   <div class="muted">${escapeHTML(m.sentAt)}</div>
-  </div>`).join("");
-
- $("chatArea").innerHTML=`
-  <div class="panel" style="max-height:340px;overflow:auto">${html||'<div class="muted">No messages yet.</div>'}</div>
-  <textarea id="chatMessage" rows="3" placeholder="Type your message..."></textarea>
-  <button class="btn" onclick="sendMessage()">SEND MESSAGE</button>`;
+ if(!r.ok){if(!silent)$("chatArea").innerHTML=`<div class="notice error">${escapeHTML(r.error||"Messages unavailable")}</div>`;return;}
+ const msgs=r.messages||[],html=msgs.map(m=>`<div class="item"><b>${escapeHTML(m.senderRole||"Message")} → ${escapeHTML(m.recipientRole||"")}</b><div style="margin-top:6px">${escapeHTML(m.message)}</div><div class="muted">${escapeHTML(m.sentAt)}</div></div>`).join("");
+ $("chatArea").innerHTML=`<div class="panel" style="max-height:340px;overflow:auto">${html||'<div class="muted">No messages yet.</div>'}</div><textarea id="chatMessage" rows="3" placeholder="Type your message..."></textarea><button class="btn" onclick="sendMessage()">SEND MESSAGE</button>`;
 }
-
 async function sendMessage(){
- const message=$("chatMessage").value.trim();
- if(!message)return;
-
- const isAdmin=ROLE==="ADMIN1"||ROLE==="ADMIN2";
- const data={token:TOKEN,message};
-
- if(isAdmin)data.center=$("chatCenter").value;
- else data.recipientRole=$("chatTarget").value;
-
- const r=await api("chatSend",data);
- if(!r.ok){alert(r.error||"Message could not be sent");return}
-
- await loadMessages();
+ const message=$("chatMessage").value.trim();if(!message)return;
+ const isAdmin=ROLE==="ADMIN1"||ROLE==="ADMIN2",data={token:TOKEN,message};
+ if(isAdmin)data.center=$("chatCenter").value;else data.recipientRole=$("chatTarget").value;
+ const r=await api("chatSend",data);if(!r.ok){alert(r.error||"Message could not be sent");return;}await loadMessages();
 }
 
 /* START */
-initialiseLogin();
-updateClock();
-restoreSession();
+initialiseLogin();updateClock();restoreSession();
 </script>
 </body>
 </html>
