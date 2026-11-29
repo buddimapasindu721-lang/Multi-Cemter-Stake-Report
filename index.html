@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -296,7 +295,7 @@ footer{text-align:center;color:#756780;font-size:10px;padding:22px}
      <div id="roleText" style="font-weight:bold;color:#d28cff;font-size:13px">SYSTEM CONTROL</div>
      <div id="welcome" style="font-size:12px;margin-top:6px">Welcome</div>
     </div>
-    <button class="btn red small" onclick="logout()">⇥ LOG OUT</button>
+    <button id="logoutBtn" type="button" class="btn red small">⇥ LOG OUT</button>
    </div>
    <div id="clock" class="clock">00:00:00</div>
    <div id="businessDate" class="date">BUSINESS DATE</div>
@@ -444,10 +443,42 @@ function clearSession(){
  $("appScreen").classList.add("hidden");
  $("loginScreen").classList.remove("hidden");
 }
-async function logout(){
- try{await api("logout",{token:TOKEN})}catch(e){}
- clearSession();initialiseLogin();
+
+/* FIXED LOGOUT */
+function logout(){
+ const oldToken=TOKEN;
+
+ if(CHAT_TIMER){
+  clearInterval(CHAT_TIMER);
+  CHAT_TIMER=null;
+ }
+ if(REPORT_TIMER){
+  clearInterval(REPORT_TIMER);
+  REPORT_TIMER=null;
+ }
+
+ clearSession();
+
+ $("password").value="";
+ $("passwordArea").classList.add("hidden");
+ $("loginMessage").innerHTML="";
+ $("headerRole").textContent="";
+ $("navigation").innerHTML="";
+ $("content").innerHTML="";
+
+ initialiseLogin();
+
+ if(oldToken){
+  api("logout",{token:oldToken}).catch(()=>{});
+ }
 }
+
+document.getElementById("logoutBtn").addEventListener("click",function(e){
+ e.preventDefault();
+ e.stopPropagation();
+ logout();
+});
+
 function showMaintenance(){
  $("loginScreen").classList.add("hidden");
  $("appScreen").classList.add("hidden");
