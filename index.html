@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,6 +117,11 @@ input:focus,select:focus,textarea:focus{
  width:55%;height:140px;
  background:linear-gradient(130deg,transparent,#b51cff44,#168cff44,transparent);
  filter:blur(15px);transform:rotate(-12deg);
+ pointer-events:none;
+}
+.clock-panel .row{
+ position:relative;
+ z-index:2;
 }
 .clock{font-size:clamp(36px,10vw,65px);font-weight:1000;letter-spacing:-2px;
  background:linear-gradient(90deg,#ed75ed,#a65cff,#08caff);
@@ -262,7 +268,6 @@ footer{text-align:center;color:#756780;font-size:10px;padding:22px}
  </div>
 </header>
 
-<!-- LOGIN -->
 <div id="loginScreen" class="wrap">
  <div class="login">
   <div class="login-icon">🏇</div>
@@ -286,7 +291,6 @@ footer{text-align:center;color:#756780;font-size:10px;padding:22px}
  </div>
 </div>
 
-<!-- APP -->
 <div id="appScreen" class="hidden">
  <div class="wrap">
   <div class="clock-panel">
@@ -305,7 +309,6 @@ footer{text-align:center;color:#756780;font-size:10px;padding:22px}
  </div>
 </div>
 
-<!-- MAINTENANCE -->
 <div id="maintenanceScreen" class="maintenance hidden">
  <div class="panel">
   <div style="font-size:55px">⚙️</div>
@@ -444,32 +447,40 @@ function clearSession(){
  $("loginScreen").classList.remove("hidden");
 }
 
-/* FIXED LOGOUT */
-function doLogout(){
-  const oldToken = TOKEN;
+/* LOGOUT */
+function logout(){
+ const oldToken=TOKEN;
 
-  clearSession();
+ if(CHAT_TIMER){
+  clearInterval(CHAT_TIMER);
+  CHAT_TIMER=null;
+ }
+ if(REPORT_TIMER){
+  clearInterval(REPORT_TIMER);
+  REPORT_TIMER=null;
+ }
 
-  if(CHAT_TIMER){
-    clearInterval(CHAT_TIMER);
-    CHAT_TIMER = null;
-  }
+ clearSession();
 
-  if(REPORT_TIMER){
-    clearInterval(REPORT_TIMER);
-    REPORT_TIMER = null;
-  }
+ $("password").value="";
+ $("passwordArea").classList.add("hidden");
+ $("loginMessage").innerHTML="";
+ $("headerRole").textContent="";
+ $("navigation").innerHTML="";
+ $("content").innerHTML="";
 
-  $("password").value = "";
-  $("passwordArea").classList.add("hidden");
-  $("loginMessage").innerHTML = "";
+ initialiseLogin();
 
-  initialiseLogin();
-
-  if(oldToken){
-    api("logout",{token:oldToken}).catch(()=>{});
-  }
+ if(oldToken){
+  api("logout",{token:oldToken}).catch(()=>{});
+ }
 }
+
+$("logoutBtn").addEventListener("click",function(e){
+ e.preventDefault();
+ e.stopPropagation();
+ logout();
+});
 
 function showMaintenance(){
  $("loginScreen").classList.add("hidden");
@@ -496,14 +507,30 @@ function updateClock(){
 }
 setInterval(updateClock,1000);updateClock();
 
+/* ADMIN DISPLAY NAMES */
+function adminDisplayName(){
+ if(ROLE==="ADMIN1")return "MR HARSHANA";
+ if(ROLE==="ADMIN2")return "MR PASINDU";
+ return CENTER;
+}
+
 async function startApp(){
  $("loginScreen").classList.add("hidden");
  $("maintenanceScreen").classList.add("hidden");
  $("appScreen").classList.remove("hidden");
- $("welcome").textContent=ROLE==="ADMIN1"?"ADMIN 1":ROLE==="ADMIN2"?"ADMIN 2":CENTER;
- $("roleText").textContent=ROLE==="ADMIN1"?"ADMIN 1 • REPORT ACCESS":ROLE==="ADMIN2"?"ADMIN 2 • SYSTEM CONTROL":"CENTER ACCOUNT";
- $("headerRole").textContent=ROLE==="ADMIN2"?"ADMIN 2":ROLE==="ADMIN1"?"ADMIN 1":"CENTER";
+
+ const adminName=adminDisplayName();
+
+ $("welcome").textContent=adminName;
+ $("roleText").textContent=
+  ROLE==="ADMIN1"?"MR HARSHANA • ADMIN 1 • REPORT ACCESS":
+  ROLE==="ADMIN2"?"MR PASINDU • ADMIN 2 • SYSTEM CONTROL":
+  "CENTER ACCOUNT";
+
+ $("headerRole").textContent=adminName;
+
  buildNavigation();
+
  if(ROLE==="ADMIN2")openPage("dashboard");
  else if(ROLE==="ADMIN1")openPage("reports");
  else openPage("dashboard");
@@ -511,7 +538,7 @@ async function startApp(){
 
 function buildNavigation(){
  let tabs=[];
- if(ROLE==="MR HARSHANA"){
+ if(ROLE==="ADMIN1"){
   tabs=[["reports","📊","REPORTS"],["messages","💬","MESSAGES"]];
  }else if(ROLE==="ADMIN2"){
   tabs=[
@@ -576,7 +603,7 @@ function categoryCard(name,icon,css,value,id){
 function stakeInputCards(prefix=""){
  return `<div class="category-grid">
  ${categoryCard("AUSTRALIAN","🇦🇺","cat-australian",0,prefix+"australian")}
- ${categoryCard("ENGLAND","🇬🇧","cat-england",0,prefix+"england")}
+ ${categoryCard("ENGLAND","🏴","cat-england",0,prefix+"england")}
  ${categoryCard("TRACKSIDE","🏇","cat-trackside",0,prefix+"trackside")}
  ${categoryCard("DUE","💰","cat-due",0,prefix+"due")}
  </div>`;
@@ -585,7 +612,7 @@ function stakeValueCards(data){
  const x=data||{};
  return `<div class="category-grid">
  ${categoryCard("AUSTRALIAN","🇦🇺","cat-australian",x.australian)}
- ${categoryCard("ENGLAND","🇬🇧","cat-england",x.england)}
+ ${categoryCard("ENGLAND","🏴","cat-england",x.england)}
  ${categoryCard("TRACKSIDE","🏇","cat-trackside",x.trackside)}
  ${categoryCard("DUE","💰","cat-due",x.due)}
  </div><div class="category-card cat-total"><div><div class="cat-icon">💎</div><div class="cat-name">TOTAL • DUE EXCLUDED</div></div><div class="amount">${money(x.total)}</div></div>`;
@@ -598,14 +625,14 @@ function sumRows(rows){
 
 /* DASHBOARD */
 async function dashboardPage(){
- if(ROLE==="MR PASINDU"){
+ if(ROLE==="ADMIN2"){
   await loadAdminData();
   const cs=ADMIN_DATA.centers||[];
   const approved=cs.filter(c=>c.status==="APPROVED").length;
   const pending=cs.filter(c=>c.status==="PENDING").length;
   const blocked=cs.filter(c=>c.status==="BLOCKED").length;
   $("content").innerHTML=`
-   <h2>Admin 2 Dashboard</h2>
+   <h2>MR PASINDU Dashboard</h2>
    <div class="grid">
     <div class="stat purple"><small>REGISTERED CENTERS</small><span class="stat-icon">🏢</span><b>${cs.length}</b></div>
     <div class="stat blue"><small>APPROVED CENTERS</small><span class="stat-icon">✔️</span><b>${approved}</b></div>
@@ -781,8 +808,8 @@ async function reportsPage(){
  if(ROLE!=="ADMIN1")return;
  await loadApprovedCenters();
  const names=approvedNames();
- if(!names.length){$("content").innerHTML='<h2>Daily Reports</h2><div class="notice">No approved centers found.</div>';return}
- $("content").innerHTML=`<h2>Daily Reports</h2><div class="panel">
+ if(!names.length){$("content").innerHTML='<h2>MR HARSHANA • DAILY REPORTS</h2><div class="notice">No approved centers found.</div>';return}
+ $("content").innerHTML=`<h2>MR HARSHANA • DAILY REPORTS</h2><div class="panel">
  <label class="muted">Select Center</label><select id="reportCenter">
  <option value="ALL">ALL CENTERS</option>${names.map(n=>`<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`).join("")}</select>
  <label class="muted">Select Business Date</label><input id="reportDate" type="date" value="${todayISO()}">
@@ -810,7 +837,8 @@ async function loadReport(){
  <div id="reportCapture" class="report-capture">
  <div class="report-head"><h2>DAILY STAKE REPORT</h2>
  <div>MULTI CENTER MANAGEMENT SYSTEM</div><div>BUSINESS DATE: ${escapeHTML(date)}</div>
- <div>CENTER: ${escapeHTML(center==="ALL"?"ALL CENTERS":center)}</div></div>
+ <div>CENTER: ${escapeHTML(center==="ALL"?"ALL CENTERS":center)}</div>
+ <div>REPORT ACCESS: MR HARSHANA • ADMIN 1</div></div>
  ${cards||'<div class="notice">No report data found.</div>'}
  ${center==="ALL"?`<div class="category-card cat-total"><div><div class="cat-icon">💎</div><div class="cat-name">GRAND TOTAL • DUE EXCLUDED</div></div><div class="amount">${money(total.total)}</div></div>`:""}
  <div style="font-size:10px;color:#aa9bbd;margin-top:16px;text-align:center">DAILY STAKE • ${escapeHTML(date)}</div>
@@ -891,7 +919,7 @@ async function messagesPage(){
   $("content").innerHTML=`<h2>Private Messages</h2>
   <div class="notice">Send a private message to Admin 1 or Admin 2.</div>
   <label class="muted">Send To</label><select id="chatTarget">
-  <option value="ADMIN1">Admin 1</option><option value="ADMIN2">Admin 2</option></select>
+  <option value="ADMIN1">MR HARSHANA • ADMIN 1</option><option value="ADMIN2">MR PASINDU • ADMIN 2</option></select>
   <div id="chatArea"></div>`;
  }
  await loadMessages();
@@ -931,3 +959,5 @@ restoreSession();
 </script>
 </body>
 </html>
+
+ 
