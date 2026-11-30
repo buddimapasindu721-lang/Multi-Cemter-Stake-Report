@@ -382,7 +382,7 @@ document.addEventListener("input",e=>{
  }
 });
 
-function stakeValueCards(data){const x=data||{};return `<div class="category-grid">${categoryCard("AUSTRALIAN","🇦🇺","cat-australian",x.australian)}${categoryCard("ENGLAND","🏴","cat-england",x.england)}${categoryCard("TRACKSIDE","🏇","cat-trackside",x.trackside)}${categoryCard("DUE","💰","cat-due",x.due)}</div><div class="category-card cat-total"><div><div class="cat-icon">💎</div><div class="cat-name">TOTAL • DUE EXCLUDED</div></div><div class="amount">${money(x.total)}</div></div>`}
+function stakeValueCards(data){const x=data||{};return `<div class="category-grid">${categoryCard("AUSTRALIAN","🇦🇺","cat-australian",x.australian)}${categoryCard("ENGLAND","🇬🇧","cat-england",x.england)}${categoryCard("TRACKSIDE","🏇","cat-trackside",x.trackside)}${categoryCard("DUE","💰","cat-due",x.due)}</div><div class="category-card cat-total"><div><div class="cat-icon">💶</div><div class="cat-name">TOTAL • DUE EXCLUDED</div></div><div class="amount">${money(x.total)}</div></div>`}
 function sumRows(rows){const s={australian:0,england:0,trackside:0,due:0,total:0};(rows||[]).forEach(r=>Object.keys(s).forEach(k=>s[k]+=Number(r[k]||0)));return s}
 
 /* DASHBOARD */
